@@ -17,16 +17,78 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function getProductImage(category, productName) {
-        if (IMAGE_MAP[category]) return IMAGE_MAP[category];
-        if (productName.toLowerCase().includes('t-shirt') || productName.toLowerCase().includes('tee')) {
-            return "assets/products/womens_tshirt.jpg";
+        const nameLower = (productName || '').toLowerCase();
+
+        // Exact item keyword matching for realistic fashion visual display
+        if (nameLower.includes('sock') || nameLower.includes('socks')) {
+            return "assets/products/ankle_socks.jpg";
         }
-        return "assets/products/mens_tshirt.jpg";
+        if (nameLower.includes('bag') || nameLower.includes('tote') || nameLower.includes('belt') || nameLower.includes('sunglasses') || nameLower.includes('hat')) {
+            return "assets/products/accessories.jpg";
+        }
+        if (nameLower.includes('t-shirt') || nameLower.includes('tee') || nameLower.includes('crewneck') || nameLower.includes('henley') || nameLower.includes('polo')) {
+            if (category && category.includes("Women")) return "assets/products/womens_tshirt.jpg";
+            return "assets/products/mens_tshirt.jpg";
+        }
+        if (nameLower.includes('kurti') || nameLower.includes('tunic') || nameLower.includes('anarkali')) {
+            return "assets/products/womens_kurti.jpg";
+        }
+        if (nameLower.includes('jeans') || nameLower.includes('denim')) {
+            return "assets/products/jeans.jpg";
+        }
+        if (nameLower.includes('dress') || nameLower.includes('frock') || nameLower.includes('dungaree')) {
+            return "assets/products/summer_dress.jpg";
+        }
+        if (nameLower.includes('shoe') || nameLower.includes('sneaker') || nameLower.includes('loafer') || nameLower.includes('sandal') || nameLower.includes('mojri')) {
+            return "assets/products/sneakers.jpg";
+        }
+        if (category === 'Kids Wear' || nameLower.includes('hoodie') || nameLower.includes('kid')) {
+            return "assets/products/kidswear.jpg";
+        }
+
+        if (IMAGE_MAP[category]) return IMAGE_MAP[category];
+        return "assets/products/womens_tshirt.jpg";
     }
 
-    // Init App
+    // Init App & Splash Screen
+    initSplash();
     initNavigation();
     loadOverviewData();
+
+    // --- SPLASH SCREEN LOGIC ---
+    function initSplash() {
+        const splash = document.getElementById('splash-overlay');
+        if (!splash) return;
+
+        // Skip if already played in session
+        if (sessionStorage.getItem('lamu_splash_played')) {
+            splash.style.display = 'none';
+            return;
+        }
+
+        let isTransitioned = false;
+
+        function transitionSplashToDashboard() {
+            if (isTransitioned) return;
+            isTransitioned = true;
+            sessionStorage.setItem('lamu_splash_played', 'true');
+
+            splash.classList.add('fade-out');
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 850);
+        }
+
+        // Click to skip splash screen
+        splash.addEventListener('click', () => {
+            transitionSplashToDashboard();
+        });
+
+        // Auto transition after animation sequence (~3.8s)
+        setTimeout(() => {
+            transitionSplashToDashboard();
+        }, 3800);
+    }
 
     // Global Helper for switching tabs with filter
     window.switchTabWithFilter = function(tabName, categoryFilter) {

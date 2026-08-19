@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RETAIL AI | Store Intelligence</title>
-    <!-- Google Fonts: Plus Jakarta Sans for Editorial E-commerce feel -->
+    <title>Lamu Clothing | Fashion Retail Intelligence</title>
+    <!-- Google Fonts: Outfit for exact Lamu Clothing logo font match & Plus Jakarta Sans for UI readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js -->
@@ -15,12 +15,69 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- LAMU CLOTHING — ANIMATED LUXURY SPLASH SCREEN OVERLAY -->
+    <div id="splash-overlay" class="splash-overlay">
+        <div class="splash-content">
+            <!-- Exact Vector Reproduction of Lamu Clothing Eye/Wave Logo from Reference Image -->
+            <div class="logo-svg-container">
+                <svg class="lamu-logo-svg" viewBox="0 0 480 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer Eye Top Curve (Thicker stroke starting sharp at left corner 35,80) -->
+                    <path class="draw-path eye-top" d="M 35,80 C 80,24 165,24 205,80" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    
+                    <!-- Inner Eyelid Crease Curve (Parallel line inside upper eye) -->
+                    <path class="draw-path eye-crease" d="M 48,78 C 85,38 158,38 192,78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Outer Eye Bottom Curve (Curving down to sharp right junction) -->
+                    <path class="draw-path eye-bottom" d="M 35,80 C 80,136 165,136 205,80" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    
+                    <!-- Circular Iris Outer Ring -->
+                    <circle class="draw-path eye-iris" cx="120" cy="80" r="22" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                    
+                    <!-- Solid Central Pupil -->
+                    <circle class="draw-path eye-pupil-solid" cx="120" cy="80" r="12" fill="currentColor"/>
+                    <!-- Pupil Reflection Catchlight Dot -->
+                    <circle cx="115" cy="74" r="3.2" fill="#FAF9F5" class="eye-reflection"/>
+
+                    <!-- Upper S-Curve Wave Extension (Flowing out to the right) -->
+                    <path class="draw-path wave-upper" d="M 202,78 C 245,38 315,95 445,38" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+
+                    <!-- Lower S-Curve Wave Extension (Flowing parallel underneath) -->
+                    <path class="draw-path wave-lower" d="M 198,86 C 248,118 315,68 415,92" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Brand Name (Matching exact logo font) -->
+            <h1 class="splash-brand-title">Lamu Clothing</h1>
+
+            <!-- Understated Tagline -->
+            <p class="splash-tagline">Fashion Retail Intelligence</p>
+
+            <span class="splash-skip-hint">Click anywhere to skip</span>
+        </div>
+    </div>
+
     <div class="app-wrapper">
-        <!-- Clean Minimalist Header -->
+        <!-- Clean Minimalist Header with Lamu Logo -->
         <header class="main-header">
             <div class="header-left">
-                <h1 class="brand-title">RETAIL AI</h1>
-                <span class="brand-sub">AI-powered store intelligence</span>
+                <div class="header-brand-group">
+                    <!-- Main Page Header Vector Logo -->
+                    <svg class="header-logo-svg" viewBox="0 0 480 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 35,80 C 80,24 165,24 205,80" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M 48,78 C 85,38 158,38 192,78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 35,80 C 80,136 165,136 205,80" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="120" cy="80" r="22" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                        <circle cx="120" cy="80" r="12" fill="currentColor"/>
+                        <circle cx="115" cy="74" r="3.2" fill="#FAF9F5"/>
+                        <path d="M 202,78 C 245,38 315,95 445,38" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M 198,86 C 248,118 315,68 415,92" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Lamu Clothing</h1>
+                        <span class="brand-sub">Fashion Retail Intelligence</span>
+                    </div>
+                </div>
             </div>
 
             <nav class="top-nav">
