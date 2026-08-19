@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETAIL AI | Store Intelligence</title>
+    <!-- Google Fonts: Plus Jakarta Sans for Editorial E-commerce feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Clean Minimalist Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <h1 class="brand-title">RETAIL AI</h1>
+                <span class="brand-sub">AI-powered store intelligence</span>
+            </div>
+
+            <nav class="top-nav">
+                <a href="#" class="nav-item active" data-tab="overview">Overview</a>
+                <a href="#" class="nav-item" data-tab="products">Products</a>
+                <a href="#" class="nav-item" data-tab="inventory">Inventory</a>
+                <a href="#" class="nav-item" data-tab="sales">Sales</a>
+                <a href="#" class="nav-item" data-tab="assistant">
+                    <span class="sparkle">✦</span> Assistant
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <span class="store-badge">Store #042</span>
+                <span class="live-status"><span class="live-dot"></span> Live</span>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="main-container">
+            <!-- Hero Greeting Banner -->
+            <section class="hero-greeting">
+                <h2 class="greeting-title">Good morning, Manager.</h2>
+                <p class="greeting-sub">Your store is performing well today. Sales are up 12% and <span class="highlight-attention" id="attention-num">3</span> products need attention.</p>
+            </section>
+
+            <!-- Today's Summary Horizontal Bar -->
+            <section class="today-summary-bar">
+                <div class="summary-item">
+                    <span class="summary-label">TODAY'S SALES</span>
+                    <div class="summary-val-group">
+                        <span class="summary-value" id="sum-sales">₹48,200</span>
+                        <span class="summary-trend up">↑ 12%</span>
+                    </div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item">
+                    <span class="summary-label">ITEMS IN STOCK</span>
+                    <span class="summary-value" id="sum-stock">1,248</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item">
+                    <span class="summary-label">NEED ATTENTION</span>
+                    <span class="summary-value warning" id="sum-attention">3</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item">
+                    <span class="summary-label">INVENTORY HEALTH</span>
+                    <span class="summary-value" id="sum-health">94%</span>
+                </div>
+            </section>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview" class="tab-content active">
+                <!-- AI Recommendation: What Needs Your Attention -->
+                <section class="attention-section">
+                    <div class="section-heading">
+                        <h3>WHAT NEEDS YOUR ATTENTION</h3>
+                    </div>
+
+                    <div class="attention-card" id="attention-hero-card">
+                        <div class="attention-img-wrapper">
+                            <img src="assets/products/womens_tshirt.jpg" alt="Women's Oversized T-Shirt" class="attention-img">
+                        </div>
+                        <div class="attention-content">
+                            <div class="attention-header-row">
+                                <h4 class="attention-product-name">Women's Oversized T-Shirt</h4>
+                                <span class="attention-price">₹599</span>
+                            </div>
+                            
+                            <div class="attention-stock-status">
+                                <span class="stock-count">18 pieces left</span>
+                                <span class="bullet">•</span>
+                                <span class="stock-velocity">Selling 9/day</span>
+                            </div>
+
+                            <div class="attention-warning-box">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <span>Runs out in approximately <strong>2 days</strong>.</span>
+                            </div>
+
+                            <div class="attention-recommendation">
+                                <span>AI recommendation: <strong>Reorder 126 pieces</strong></span>
+                            </div>
+
+                            <button class="btn-terracotta" onclick="switchTabWithFilter('inventory', 'Women\'s T-Shirts')">
+                                Review recommendation →
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top Sellers Grid -->
+                <section class="top-sellers-section">
+                    <div class="section-heading flex-between">
+                        <h3>TOP SELLERS</h3>
+                        <a href="#" class="view-all-link" onclick="document.querySelector('[data-tab=products]').click()">View catalog →</a>
+                    </div>
+
+                    <div class="top-sellers-grid" id="top-sellers-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+
+                <!-- Sales Overview & Category Performance Grid -->
+                <div class="grid-2-col">
+                    <!-- Sales Overview Chart -->
+                    <section class="sales-overview-panel">
+                        <div class="panel-header">
+                            <h3>SALES OVERVIEW</h3>
+                            <div class="chart-toggles">
+                                <button class="toggle-btn" data-range="today">Today</button>
+                                <button class="toggle-btn" data-range="7d">7 days</button>
+                                <button class="toggle-btn active" data-range="30d">30 days</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-sales-overview"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Category Performance -->
+                    <section class="category-performance-panel">
+                        <div class="panel-header">
+                            <h3>CATEGORY PERFORMANCE</h3>
+                        </div>
+                        <div class="category-bars-list" id="category-bars-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- TAB 2: PRODUCTS CATALOG -->
+            <section id="tab-products" class="tab-content">
+                <div class="catalog-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="catalog-search" placeholder="Search products by name or category...">
+                    </div>
+                    <div class="category-select-wrapper">
+                        <select id="catalog-category-filter">
+                            <option value="All">All Categories</option>
+                            <option value="Men's T-Shirts">Men's T-Shirts</option>
+                            <option value="Women's Kurtis">Women's Kurtis</option>
+                            <option value="Jeans">Jeans</option>
+                            <option value="Dresses">Dresses</option>
+                            <option value="Kids Wear">Kids Wear</option>
+                            <option value="Footwear">Footwear</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fashion-catalog-grid" id="catalog-grid-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- TAB 3: INVENTORY -->
+            <section id="tab-inventory" class="tab-content">
+                <div class="inventory-sections-wrapper">
+                    <!-- Needs Reorder Section -->
+                    <section class="inventory-group">
+                        <div class="group-header warning">
+                            <h3>NEEDS REORDER</h3>
+                            <span class="group-count" id="count-needs-reorder">0 items</span>
+                        </div>
+                        <div class="inventory-cards-list" id="list-needs-reorder"></div>
+                    </section>
+
+                    <!-- Overstocked Section -->
+                    <section class="inventory-group">
+                        <div class="group-header">
+                            <h3>OVERSTOCKED</h3>
+                            <span class="group-count" id="count-overstocked">0 items</span>
+                        </div>
+                        <div class="inventory-cards-list" id="list-overstocked"></div>
+                    </section>
+
+                    <!-- Fast Moving Section -->
+                    <section class="inventory-group">
+                        <div class="group-header success">
+                            <h3>FAST MOVING</h3>
+                            <span class="group-count" id="count-fast-moving">0 items</span>
+                        </div>
+                        <div class="inventory-cards-list" id="list-fast-moving"></div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- TAB 4: SALES LOGS -->
+            <section id="tab-sales" class="tab-content">
+                <div class="sales-table-card">
+                    <div class="panel-header">
+                        <h3>TRANSACTION LOGS</h3>
+                        <span class="sub-text">Recent register history</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Date</th>
+                                    <th>Product SKU</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table-tbody">
+                                <tr><td colspan="6" class="loading-td">Loading transaction records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: AI RETAIL ASSISTANT -->
+            <section id="tab-assistant" class="tab-content">
+                <div class="assistant-pane">
+                    <div class="assistant-pane-header">
+                        <span class="sparkle-lg">✦</span>
+                        <div>
+                            <h3>Retail Assistant</h3>
+                            <p class="assistant-sub">Ask me about your store's inventory, sales velocity, or reorder decisions.</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages-container" id="chat-messages">
+                        <div class="chat-msg bot">
+                            <div class="msg-content">
+                                👋 Good morning, Manager. I have analyzed your store's sales history and stock levels. Ask me any question about reorders, top products, or inventory health.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-prompts-bar">
+                        <span class="prompts-label">Quick prompts:</span>
+                        <button class="prompt-chip" data-prompt="What should I reorder today?">What needs attention?</button>
+                        <button class="prompt-chip" data-prompt="Which products are selling fastest?">What's selling fastest?</button>
+                        <button class="prompt-chip" data-prompt="Which products are low in stock?">Show stockout risks</button>
+                        <button class="prompt-chip" data-prompt="Which category generated the highest revenue?">Top revenue category</button>
+                        <button class="prompt-chip" data-prompt="Give me today's inventory summary.">Give me today's summary</button>
+                    </div>
+
+                    <div class="chat-input-row">
+                        <input type="text" id="assistant-input" placeholder="Ask me about your store...">
+                        <button id="assistant-send-btn" class="btn-primary">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Retail Assistant Badge -->
+    <div class="floating-assistant-badge" onclick="document.querySelector('[data-tab=assistant]').click()">
+        <span class="sparkle">✦</span> Retail Assistant
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
