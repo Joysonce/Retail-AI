@@ -1,0 +1,27 @@
+# Environment & API Key Files (CRITICAL FOR SECURITY)
+.env
+.env.*
+*.env
+*.key
+*.pem
+secrets.json
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Temporary & Test Files
+scratch/
+*.log
